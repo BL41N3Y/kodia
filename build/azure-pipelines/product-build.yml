@@ -54,11 +54,11 @@ parameters:
   - name: VSCODE_BUILD_WIN32
     displayName: "🎯 Windows x64"
     type: boolean
-    default: true
+    default: false
   - name: VSCODE_BUILD_WIN32_ARM64
     displayName: "🎯 Windows arm64"
     type: boolean
-    default: true
+    default: false
   - name: VSCODE_BUILD_LINUX
     displayName: "🎯 Linux x64"
     type: boolean

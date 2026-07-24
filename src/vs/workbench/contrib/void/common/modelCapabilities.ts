@@ -32,6 +32,7 @@ export const defaultProviderSettings = {
 		endpoint: '',
 		apiKey: '',
 		headersJSON: '{}', // default to {}
+		authHeaderName: 'Authorization', // header the API key is sent on; set to e.g. "X-API-Key" for providers that don't use "Authorization: Bearer"
 	},
 	gemini: {
 		apiKey: '',

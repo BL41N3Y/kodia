@@ -225,7 +225,19 @@ const newOpenAICompatibleSDK = async ({ settingsOfProvider, providerName }: { se
 	else if (providerName === 'openAICompatible') {
 		const thisConfig = settingsOfProvider[providerName]
 		const headers = parseHeadersJSON(thisConfig.headersJSON)
-		return new OpenAI({ baseURL: thisConfig.endpoint, apiKey: thisConfig.apiKey, defaultHeaders: headers, ...commonPayloadOpts })
+		const authHeaderName = (thisConfig.authHeaderName || 'Authorization').trim()
+		// most OpenAI-compatible servers want "Authorization: Bearer <key>", which the OpenAI SDK sends automatically via `apiKey`.
+		// some providers (e.g. You.com) instead expect the key on a different header (e.g. "X-API-Key"), so send it there and
+		// skip the auto-generated Authorization header.
+		if (authHeaderName.toLowerCase() === 'authorization') {
+			return new OpenAI({ baseURL: thisConfig.endpoint, apiKey: thisConfig.apiKey, defaultHeaders: headers, ...commonPayloadOpts })
+		}
+		return new OpenAI({
+			baseURL: thisConfig.endpoint,
+			apiKey: 'noop',
+			defaultHeaders: { ...headers, [authHeaderName]: thisConfig.apiKey },
+			...commonPayloadOpts,
+		})
 	}
 	else if (providerName === 'groq') {
 		const thisConfig = settingsOfProvider[providerName]
